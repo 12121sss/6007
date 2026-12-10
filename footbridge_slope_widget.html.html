@@ -54,7 +54,6 @@
       <path d="M 0 165 Q 240 155 520 168 T 1000 120 L 1000 320 L 0 320 Z" fill="#dce3e8" opacity="0.65" />
 
       <!-- 背景建筑群 -->
-      <!-- 建筑 1 -->
       <g>
         <rect x="18" y="82" width="88" height="156" rx="4" fill="#e6ecf2" stroke="#cfd9e2" stroke-width="1.5" />
         <rect x="34" y="100" width="12" height="12" rx="1.5" fill="#c5d0db" />
@@ -64,45 +63,33 @@
         <rect x="56" y="122" width="12" height="12" rx="1.5" fill="#c5d0db" />
         <rect x="78" y="122" width="12" height="12" rx="1.5" fill="#c5d0db" />
       </g>
-
-      <!-- 建筑 2 -->
       <rect x="126" y="64" width="108" height="174" rx="4" fill="#e6ecf2" stroke="#cfd9e2" stroke-width="1.5" />
-
-      <!-- 建筑 3 -->
       <rect x="546" y="74" width="104" height="148" rx="4" fill="#e6ecf2" stroke="#cfd9e2" stroke-width="1.5" />
-
-      <!-- 建筑 4 -->
       <g>
         <rect x="668" y="55" width="114" height="156" rx="4" fill="#e6ecf2" stroke="#cfd9e2" stroke-width="1.5" />
         <rect x="688" y="74" width="13" height="13" rx="1.5" fill="#c5d0db" />
         <rect x="712" y="74" width="13" height="13" rx="1.5" fill="#c5d0db" />
         <rect x="736" y="74" width="13" height="13" rx="1.5" fill="#c5d0db" />
       </g>
-
-      <!-- 建筑 5 -->
       <rect x="802" y="88" width="104" height="123" rx="4" fill="#e6ecf2" stroke="#cfd9e2" stroke-width="1.5" />
 
       <!-- 立体人行天桥结构 -->
       <g id="footbridge">
-        <!-- 天桥顶面绿线 -->
         <line x1="212" y1="143" x2="562" y2="143" stroke="#127c71" stroke-width="2.5" stroke-linecap="round" />
-        <!-- 桥面横梁 -->
         <rect x="212" y="152" width="350" height="11" rx="5.5" fill="#2c3a47" />
-        <!-- 左侧桥墩 -->
         <rect x="236" y="163" width="7" height="75" fill="#2c3a47" />
-        <!-- 右侧桥墩（落于斜坡下方地面） -->
         <rect x="538" y="163" width="7" height="58" fill="#2c3a47" />
       </g>
 
-      <!-- 地面土壤/路基填充（严格贴合路径线） -->
+      <!-- 地面土壤/路基填充 -->
       <polygon points="0,238 345,238 700,206 1000,206 1000,320 0,320" fill="#e8e6e0" />
 
-      <!-- 路径线段：左段平路 (y=238) + 中段斜坡 (345,238 -> 700,206) + 右段高台平路 (y=206) -->
+      <!-- 路径线段 -->
       <line x1="12" y1="238" x2="345" y2="238" stroke="#127c71" stroke-width="4.5" stroke-linecap="round" />
       <line x1="345" y1="238" x2="700" y2="206" stroke="url(#rampStripe)" stroke-width="5.5" stroke-linecap="round" />
       <line x1="700" y1="206" x2="980" y2="206" stroke="#127c71" stroke-width="4.5" stroke-linecap="round" />
 
-      <!-- 左侧行道树（轻柔微风摇曳） -->
+      <!-- 左侧行道树 -->
       <g id="tree" transform="translate(96, 238)">
         <rect x="-3" y="-68" width="6" height="68" fill="#7c471e" />
         <g id="foliage">
@@ -111,19 +98,22 @@
         </g>
       </g>
 
-      <!-- 左侧休憩长椅（精确放置在 y=238 地面上） -->
+      <!-- 左侧休憩长椅 -->
       <g id="bench" transform="translate(172, 238)">
-        <!-- 椅腿（底部 y=0 精准接触地面 y=238） -->
         <rect x="-19" y="-6" width="3" height="6" fill="#2c3a47" />
         <rect x="16" y="-6" width="3" height="6" fill="#2c3a47" />
-        <!-- 椅座 -->
         <rect x="-25" y="-10" width="50" height="4.5" rx="2" fill="#c97a16" />
-        <!-- 椅背 -->
         <rect x="-25" y="-17.5" width="50" height="4.5" rx="2" fill="#d98719" />
       </g>
 
-      <!-- 行走的长者（原点 (0,0) 严格定义为双脚鞋底接触路面的中心点，彻底消除错位） -->
+      <!-- 行走的长者（原点 (0,0) 严格对应双脚鞋底接触路面的中心点） -->
       <g id="walker" transform="translate(60, 238)">
+        <!-- 体力不支红色闪烁光环与圆圈 -->
+        <g id="fatigueAlert" opacity="0">
+          <circle id="fatiguePulse" cx="0" cy="-22" r="27" fill="#e11d48" opacity="0.16" />
+          <circle id="fatigueRing" cx="0" cy="-22" r="25" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6 4" />
+        </g>
+
         <!-- 地面微弱投影 -->
         <ellipse cx="0" cy="0" rx="10" ry="2.2" fill="#000000" opacity="0.12" />
         <!-- 左腿 -->
@@ -131,10 +121,10 @@
         <!-- 右腿 -->
         <line id="legR" x1="2" y1="-15" x2="4" y2="0" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" />
         <!-- 身体躯干 -->
-        <rect x="-8" y="-34" width="16" height="21" rx="8" fill="#0277bd" />
+        <rect id="torso" x="-8" y="-34" width="16" height="21" rx="8" fill="#0277bd" />
         <!-- 头部 -->
-        <circle cx="0" cy="-42" r="7.5" fill="#f7be6d" />
-        <!-- 拐杖（底端严格接触路面 y=0） -->
+        <circle id="head" cx="0" cy="-42" r="7.5" fill="#f7be6d" />
+        <!-- 拐杖 -->
         <line id="cane" x1="9" y1="-21" x2="14" y2="0" stroke="#8d5524" stroke-width="2.4" stroke-linecap="round" />
       </g>
     </svg>
@@ -146,29 +136,49 @@
       const legL = document.getElementById("legL");
       const legR = document.getElementById("legR");
       const cane = document.getElementById("cane");
+      const torso = document.getElementById("torso");
+      const head = document.getElementById("head");
       const foliage = document.getElementById("foliage");
+      const fatigueAlert = document.getElementById("fatigueAlert");
+      const fatigueRing = document.getElementById("fatigueRing");
+      const fatiguePulse = document.getElementById("fatiguePulse");
 
-      // 精确分段路径高程函数：输入 X 坐标，返回路面中心线 Y 坐标与坡度角(度)
+      const rampStartX = 345;
+      const rampEndX = 700;
+      // 红色斜坡路段的三分之二位置
+      const fatigueTriggerX = rampStartX + (rampEndX - rampStartX) * (2 / 3); // ≈ 581.67
+
       function getSurfaceAtX(x) {
-        if (x <= 345) {
-          // 第一段：水平路面 y = 238
-          return { y: 238, angleDeg: 0, speedFactor: 1.0 };
-        } else if (x <= 700) {
-          // 第二段：斜坡 (345, 238) -> (700, 206)
-          const t = (x - 345) / (700 - 345);
+        if (x <= rampStartX) {
+          return { y: 238, isFatigued: false, speedFactor: 1.0, strideScale: 1.0 };
+        } else if (x <= rampEndX) {
+          const t = (x - rampStartX) / (rampEndX - rampStartX);
           const y = 238 + t * (206 - 238);
-          const angleDeg = Math.atan2(206 - 238, 700 - 345) * (180 / Math.PI); // 约 -5.15°
-          return { y, angleDeg, speedFactor: 0.68 }; // 上坡速度略微放慢，体现长者负重感
+          const isFatigued = x >= fatigueTriggerX;
+          return {
+            y,
+            isFatigued,
+            // 到达斜坡 2/3 处后明显减速，体现体力不支
+            speedFactor: isFatigued ? 0.34 : 0.68,
+            // 步幅缩短
+            strideScale: isFatigued ? 0.45 : 1.0
+          };
         } else {
-          // 第三段：高台水平路面 y = 206
-          return { y: 206, angleDeg: 0, speedFactor: 0.95 };
+          // 驶出斜坡后短距平复
+          const isRecovering = x < rampEndX + 45;
+          return {
+            y: 206,
+            isFatigued: isRecovering,
+            speedFactor: isRecovering ? 0.55 : 0.95,
+            strideScale: isRecovering ? 0.68 : 1.0
+          };
         }
       }
 
       let posX = 45;
       const minX = 35;
       const maxX = 945;
-      const baseSpeed = 36; // 像素/秒（舒缓步行速度）
+      const baseSpeed = 36;
       let lastTime = null;
       let walkPhase = 0;
 
@@ -182,36 +192,47 @@
 
         posX += currentSpeed * dt;
         if (posX > maxX) {
-          posX = minX; // 平滑循环回到起点重新出发
+          posX = minX;
         }
 
-        // 实时获取当前精确路面高度
         const updatedSurface = getSurfaceAtX(posX);
 
-        // 步态周期推进
+        // 步态周期推进与步幅缩短
         walkPhase += dt * (currentSpeed * 0.22);
-        const swing = Math.sin(walkPhase) * 4.5;
-        const bobY = Math.abs(Math.cos(walkPhase)) * 1.1; // 轻微自然起伏
+        const swing = Math.sin(walkPhase) * 4.5 * updatedSurface.strideScale;
+        const bobY = Math.abs(Math.cos(walkPhase)) * 1.1 * updatedSurface.strideScale;
 
-        // 双脚始终以 y=0 为基准摆动，不穿透路面
         legL.setAttribute("x2", (-swing).toFixed(2));
         legL.setAttribute("y2", (-Math.max(0, swing * 0.15)).toFixed(2));
 
         legR.setAttribute("x2", (swing).toFixed(2));
         legR.setAttribute("y2", (-Math.max(0, -swing * 0.15)).toFixed(2));
 
-        // 拐杖随步伐微幅前点，底端紧贴路面
-        const caneSwing = Math.cos(walkPhase) * 2.2;
+        const caneSwing = Math.cos(walkPhase) * 2.2 * updatedSurface.strideScale;
         cane.setAttribute("x2", (13 + caneSwing).toFixed(2));
         cane.setAttribute("y2", "0");
 
-        // 整体定位到路面 (posX, updatedSurface.y - bobY)
+        // 体力不支时身体略微前倾、头部微低，并触发红色圆圈闪烁
+        if (updatedSurface.isFatigued) {
+          torso.setAttribute("transform", "rotate(8 0 -24)");
+          head.setAttribute("transform", "translate(2.5, 2)");
+
+          const blink = 0.5 + 0.5 * Math.sin(timestamp * 0.014);
+          const scale = 0.94 + 0.12 * Math.sin(timestamp * 0.014);
+          fatigueAlert.setAttribute("opacity", (0.45 + 0.55 * blink).toFixed(2));
+          fatigueRing.setAttribute("transform", `translate(0, -22) scale(${scale.toFixed(3)}) translate(0, 22)`);
+          fatiguePulse.setAttribute("opacity", (0.1 + 0.18 * blink).toFixed(2));
+        } else {
+          torso.setAttribute("transform", "");
+          head.setAttribute("transform", "");
+          fatigueAlert.setAttribute("opacity", "0");
+        }
+
         walker.setAttribute(
           "transform",
           `translate(${posX.toFixed(2)}, ${(updatedSurface.y - bobY).toFixed(2)})`
         );
 
-        // 树冠微风轻摆
         const sway = Math.sin(timestamp * 0.0015) * 1.4;
         foliage.setAttribute("transform", `rotate(${sway.toFixed(2)} 0 -68)`);
 
